@@ -23,8 +23,8 @@ namespace UrunSiparisYonetim
         private void CenterControls()
         {
             int spacing = 20;
-            // DataGridView ve GroupBox'ın toplam genişliği
-            int totalWidth = dgvUrunler.Width + spacing + groupBox1.Width;
+            // Grid ve GroupBox'ın toplam genişliği
+            int totalWidth = gridControl1.Width + spacing + groupBox1.Width;
             
             // Başlangıç X noktası
             int startX = (this.ClientSize.Width - totalWidth) / 2;
@@ -32,14 +32,12 @@ namespace UrunSiparisYonetim
             // Sola yaslama kontrolü
             if (startX < 10) startX = 10;
 
-            // DataGridView Konumu
-            dgvUrunler.Left = startX;
-            int dgvY = (this.ClientSize.Height - dgvUrunler.Height) / 2;
-            if (dgvY < 40) dgvY = 40; 
-            dgvUrunler.Top = dgvY;
+            gridControl1.Left = startX;
+            int dgvY = (this.ClientSize.Height - gridControl1.Height) / 2;
+            if (dgvY < 40) dgvY = 40;
+            gridControl1.Top = dgvY;
 
-            // GroupBox Konumu
-            groupBox1.Left = dgvUrunler.Right + spacing;
+            groupBox1.Left = gridControl1.Right + spacing;
             groupBox1.Top = (this.ClientSize.Height - groupBox1.Height) / 2;
         }
         UrunManager manager =new UrunManager();
@@ -47,8 +45,22 @@ namespace UrunSiparisYonetim
         MarkaManager markaManager = new MarkaManager(); 
         void Yukle()
         {
-            dgvUrunler.AutoGenerateColumns = true; // Otomatik kolon oluşturmayı aktif et
-            dgvUrunler.DataSource = manager.GetAll();
+            gridControl1.DataSource = manager.GetAll();
+            gridView1.PopulateColumns();
+            KolonGizle("Kategori");
+            KolonGizle("Marka");
+            KolonBaslik("Id", "No");
+            KolonBaslik("KategoriId", "Kategori No");
+            KolonBaslik("MarkaId", "Marka No");
+            KolonBaslik("UrunAdi", "Ürün Adı");
+            KolonBaslik("Aciklama", "Açıklama");
+            KolonBaslik("EklenmeTarihi", "Eklenme Tarihi");
+            KolonBaslik("Aktif", "Aktif");
+            KolonBaslik("UrunFiyati", "Ürün Fiyatı");
+            KolonBaslik("Kdv", "KDV");
+            KolonBaslik("StokMiktari", "Stok");
+            KolonBaslik("Iskonto", "İskonto");
+            KolonBaslik("ToptanFiyat", "Toptan Fiyat");
             cbUrunKategorisi.DataSource = kategoriManager.GetAll();
             cbUrunKategorisi.DisplayMember = "KategoriAdi";
             cbUrunKategorisi.ValueMember = "Id";
@@ -220,34 +232,48 @@ namespace UrunSiparisYonetim
             }
         }
         
-        private void dgvUrunler_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void gridView1_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
         {
             try
             {
-                lblId.Text = dgvUrunler.CurrentRow.Cells[0].Value.ToString();
-                int urunId = Convert.ToInt32(lblId.Text);
-                if (urunId > 0) 
+                var satir = gridView1.GetFocusedRow() as Urun;
+                if (satir == null)
+                    return;
+
+                lblId.Text = satir.Id.ToString();
+                var urun = manager.Get(satir.Id);
+                if (urun != null)
                 {
-                    var urun = manager.Get(urunId);
-                    if (urun != null)
-                    {
-                        txtIskonto.Text = urun.Iskonto.ToString();
-                        txtKdv.Text = urun.Kdv.ToString();
-                        txtStokMiktari.Text = urun.StokMiktari.ToString();
-                        txtUrunAdi.Text = urun.UrunAdi.ToString();
-                        txtUrunFiyati.Text = urun.UrunFiyati.ToString();
-                        rtbUrunAciklamasi.Text = urun.Aciklama;
-                        cbDurum.Checked = urun.Aktif;
-                        lblEklenmeTarihi.Text = urun.EklenmeTarihi.ToString();
-                        cbUrunKategorisi.SelectedValue = urun.KategoriId;
-                        cbUrunMarkasi.SelectedValue = urun.MarkaId;
-                    }
+                    txtIskonto.Text = urun.Iskonto.ToString();
+                    txtKdv.Text = urun.Kdv.ToString();
+                    txtStokMiktari.Text = urun.StokMiktari.ToString();
+                    txtUrunAdi.Text = urun.UrunAdi;
+                    txtUrunFiyati.Text = urun.UrunFiyati.ToString();
+                    rtbUrunAciklamasi.Text = urun.Aciklama;
+                    cbDurum.Checked = urun.Aktif;
+                    lblEklenmeTarihi.Text = urun.EklenmeTarihi.ToString();
+                    cbUrunKategorisi.SelectedValue = urun.KategoriId;
+                    cbUrunMarkasi.SelectedValue = urun.MarkaId;
                 }
             }
             catch (Exception)
             {
                 MessageBox.Show("Kayıt Atanırken Hata Oluştu!");
             }
+        }
+
+        void KolonGizle(string alan)
+        {
+            var kolon = gridView1.Columns[alan];
+            if (kolon != null)
+                kolon.Visible = false;
+        }
+
+        void KolonBaslik(string alan, string baslik)
+        {
+            var kolon = gridView1.Columns[alan];
+            if (kolon != null)
+                kolon.Caption = baslik;
         }
 
         private void cbDurum_CheckedChanged(object sender, EventArgs e)
