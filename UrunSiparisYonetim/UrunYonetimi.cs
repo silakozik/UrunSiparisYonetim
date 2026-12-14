@@ -22,23 +22,43 @@ namespace UrunSiparisYonetim
 
         private void CenterControls()
         {
-            int spacing = 20;
-            // Grid ve GroupBox'ın toplam genişliği
-            int totalWidth = gridControl1.Width + spacing + groupBox1.Width;
-            
-            // Başlangıç X noktası
-            int startX = (this.ClientSize.Width - totalWidth) / 2;
-            
-            // Sola yaslama kontrolü
-            if (startX < 10) startX = 10;
+            int margin = 12;
+            int spacing = 16;
+            int top = menuStrip1.Bottom + 8;
 
-            gridControl1.Left = startX;
-            int dgvY = (this.ClientSize.Height - gridControl1.Height) / 2;
-            if (dgvY < 40) dgvY = 40;
-            gridControl1.Top = dgvY;
+            int neededGroupWidth = groupBox1.Width;
+            int neededGroupHeight = groupBox1.Height;
+            foreach (Control control in groupBox1.Controls)
+            {
+                int right = control.Right + 16;
+                int bottom = control.Bottom + 16;
+                if (right > neededGroupWidth)
+                    neededGroupWidth = right;
+                if (bottom > neededGroupHeight)
+                    neededGroupHeight = bottom;
+            }
+            groupBox1.Width = neededGroupWidth;
+            groupBox1.Height = neededGroupHeight;
 
+            int neededWidth = margin + 420 + spacing + groupBox1.Width + margin;
+            int neededHeight = top + groupBox1.Height + margin;
+            if (ClientSize.Width < neededWidth || ClientSize.Height < neededHeight)
+            {
+                ClientSize = new System.Drawing.Size(
+                    Math.Max(ClientSize.Width, neededWidth),
+                    Math.Max(ClientSize.Height, neededHeight));
+            }
+
+            int gridWidth = ClientSize.Width - margin - spacing - groupBox1.Width - margin;
+            if (gridWidth < 420)
+                gridWidth = 420;
+            int gridHeight = ClientSize.Height - top - margin;
+            if (gridHeight < groupBox1.Height)
+                gridHeight = groupBox1.Height;
+
+            gridControl1.SetBounds(margin, top, gridWidth, gridHeight);
             groupBox1.Left = gridControl1.Right + spacing;
-            groupBox1.Top = (this.ClientSize.Height - groupBox1.Height) / 2;
+            groupBox1.Top = top + Math.Max(0, (gridControl1.Height - groupBox1.Height) / 2);
         }
         UrunManager manager =new UrunManager();
         KategoriManager kategoriManager = new KategoriManager();    
@@ -233,6 +253,11 @@ namespace UrunSiparisYonetim
         }
         
         private void gridView1_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
+        {
+            SeciliUrunuYukle();
+        }
+
+        void SeciliUrunuYukle()
         {
             try
             {

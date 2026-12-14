@@ -28,7 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.dgvSiparisler = new System.Windows.Forms.DataGridView();
+            this.gridSiparisler = new DevExpress.XtraGrid.GridControl();
+            this.viewSiparisler = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.cbDurum = new System.Windows.Forms.ComboBox();
             this.label7 = new System.Windows.Forms.Label();
@@ -48,21 +49,29 @@
             this.btnSil = new System.Windows.Forms.Button();
             this.btnGuncelle = new System.Windows.Forms.Button();
             this.btnEkle = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvSiparisler)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridSiparisler)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewSiparisler)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
-            // dgvSiparisler
+            // gridSiparisler
             // 
-            this.dgvSiparisler.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
-            this.dgvSiparisler.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvSiparisler.Location = new System.Drawing.Point(12, 14);
-            this.dgvSiparisler.Name = "dgvSiparisler";
-            this.dgvSiparisler.RowHeadersWidth = 51;
-            this.dgvSiparisler.RowTemplate.Height = 24;
-            this.dgvSiparisler.Size = new System.Drawing.Size(533, 456);
-            this.dgvSiparisler.TabIndex = 0;
-            this.dgvSiparisler.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSiparisler_CellClick);
+            this.gridSiparisler.Location = new System.Drawing.Point(12, 14);
+            this.gridSiparisler.MainView = this.viewSiparisler;
+            this.gridSiparisler.Name = "gridSiparisler";
+            this.gridSiparisler.Size = new System.Drawing.Size(533, 456);
+            this.gridSiparisler.TabIndex = 0;
+            this.gridSiparisler.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
+            this.viewSiparisler});
+            // 
+            // viewSiparisler
+            // 
+            this.viewSiparisler.GridControl = this.gridSiparisler;
+            this.viewSiparisler.Name = "viewSiparisler";
+            this.viewSiparisler.OptionsBehavior.Editable = false;
+            this.viewSiparisler.OptionsView.ColumnAutoWidth = true;
+            this.viewSiparisler.OptionsView.ShowGroupPanel = false;
+            this.viewSiparisler.RowClick += new DevExpress.XtraGrid.Views.Grid.RowClickEventHandler(this.viewSiparisler_RowClick);
             // 
             // groupBox1
             // 
@@ -252,12 +261,13 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(917, 482);
             this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.dgvSiparisler);
+            this.Controls.Add(this.gridSiparisler);
             this.Name = "SiparisYonetimi";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Sipariş Yönetimi";
             this.Load += new System.EventHandler(this.SiparisYonetimi_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvSiparisler)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewSiparisler)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridSiparisler)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
@@ -266,7 +276,8 @@
 
         #endregion
 
-        private System.Windows.Forms.DataGridView dgvSiparisler;
+        private DevExpress.XtraGrid.GridControl gridSiparisler;
+        private DevExpress.XtraGrid.Views.Grid.GridView viewSiparisler;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label lblId;

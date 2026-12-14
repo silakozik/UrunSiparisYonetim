@@ -28,7 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.dgvMarkalar = new System.Windows.Forms.DataGridView();
+            this.gridMarkalar = new DevExpress.XtraGrid.GridControl();
+            this.viewMarkalar = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.kategoriYönetimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.markaYönetimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -47,22 +48,30 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvMarkalar)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridMarkalar)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewMarkalar)).BeginInit();
             this.menuStrip1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
-            // dgvMarkalar
+            // gridMarkalar
             // 
-            this.dgvMarkalar.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvMarkalar.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvMarkalar.Location = new System.Drawing.Point(12, 31);
-            this.dgvMarkalar.Name = "dgvMarkalar";
-            this.dgvMarkalar.RowHeadersWidth = 51;
-            this.dgvMarkalar.RowTemplate.Height = 24;
-            this.dgvMarkalar.Size = new System.Drawing.Size(633, 420);
-            this.dgvMarkalar.TabIndex = 0;
-            this.dgvMarkalar.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvMarkalar_CellClick);
+            this.gridMarkalar.Location = new System.Drawing.Point(12, 31);
+            this.gridMarkalar.MainView = this.viewMarkalar;
+            this.gridMarkalar.Name = "gridMarkalar";
+            this.gridMarkalar.Size = new System.Drawing.Size(633, 420);
+            this.gridMarkalar.TabIndex = 0;
+            this.gridMarkalar.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
+            this.viewMarkalar});
+            // 
+            // viewMarkalar
+            // 
+            this.viewMarkalar.GridControl = this.gridMarkalar;
+            this.viewMarkalar.Name = "viewMarkalar";
+            this.viewMarkalar.OptionsBehavior.Editable = false;
+            this.viewMarkalar.OptionsView.ColumnAutoWidth = true;
+            this.viewMarkalar.OptionsView.ShowGroupPanel = false;
+            this.viewMarkalar.RowClick += new DevExpress.XtraGrid.Views.Grid.RowClickEventHandler(this.viewMarkalar_RowClick);
             // 
             // menuStrip1
             // 
@@ -241,14 +250,15 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(982, 463);
             this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.dgvMarkalar);
+            this.Controls.Add(this.gridMarkalar);
             this.Controls.Add(this.menuStrip1);
             this.MainMenuStrip = this.menuStrip1;
             this.Name = "MarkaYonetimi";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MarkaYonetimi";
             this.Load += new System.EventHandler(this.MarkaYonetimi_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvMarkalar)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewMarkalar)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridMarkalar)).EndInit();
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             this.groupBox1.ResumeLayout(false);
@@ -260,7 +270,8 @@
 
         #endregion
 
-        private System.Windows.Forms.DataGridView dgvMarkalar;
+        private DevExpress.XtraGrid.GridControl gridMarkalar;
+        private DevExpress.XtraGrid.Views.Grid.GridView viewMarkalar;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem kategoriYönetimiToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem markaYönetimiToolStripMenuItem;

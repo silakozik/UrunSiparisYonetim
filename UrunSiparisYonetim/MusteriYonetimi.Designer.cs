@@ -34,7 +34,8 @@
             this.ürünYönetimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.kullanıcıYönetimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.çıkışToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.dgvMusteriler = new System.Windows.Forms.DataGridView();
+            this.gridMusteriler = new DevExpress.XtraGrid.GridControl();
+            this.viewMusteriler = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.txtAdres = new System.Windows.Forms.TextBox();
             this.txtTelefon = new System.Windows.Forms.TextBox();
@@ -51,7 +52,8 @@
             this.btnGuncelle = new System.Windows.Forms.Button();
             this.btnEkle = new System.Windows.Forms.Button();
             this.menuStrip1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvMusteriler)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridMusteriler)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewMusteriler)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -102,17 +104,24 @@
             this.çıkışToolStripMenuItem.Size = new System.Drawing.Size(53, 24);
             this.çıkışToolStripMenuItem.Text = "Çıkış";
             // 
-            // dgvMusteriler
+            // gridMusteriler
             // 
-            this.dgvMusteriler.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvMusteriler.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvMusteriler.Location = new System.Drawing.Point(12, 31);
-            this.dgvMusteriler.Name = "dgvMusteriler";
-            this.dgvMusteriler.RowHeadersWidth = 51;
-            this.dgvMusteriler.RowTemplate.Height = 24;
-            this.dgvMusteriler.Size = new System.Drawing.Size(571, 436);
-            this.dgvMusteriler.TabIndex = 2;
-            this.dgvMusteriler.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvMusteriler_CellClick);
+            this.gridMusteriler.Location = new System.Drawing.Point(12, 31);
+            this.gridMusteriler.MainView = this.viewMusteriler;
+            this.gridMusteriler.Name = "gridMusteriler";
+            this.gridMusteriler.Size = new System.Drawing.Size(571, 436);
+            this.gridMusteriler.TabIndex = 2;
+            this.gridMusteriler.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
+            this.viewMusteriler});
+            // 
+            // viewMusteriler
+            // 
+            this.viewMusteriler.GridControl = this.gridMusteriler;
+            this.viewMusteriler.Name = "viewMusteriler";
+            this.viewMusteriler.OptionsBehavior.Editable = false;
+            this.viewMusteriler.OptionsView.ColumnAutoWidth = true;
+            this.viewMusteriler.OptionsView.ShowGroupPanel = false;
+            this.viewMusteriler.RowClick += new DevExpress.XtraGrid.Views.Grid.RowClickEventHandler(this.viewMusteriler_RowClick);
             // 
             // groupBox1
             // 
@@ -264,7 +273,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(917, 479);
             this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.dgvMusteriler);
+            this.Controls.Add(this.gridMusteriler);
             this.Controls.Add(this.menuStrip1);
             this.Name = "MusteriYonetimi";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -272,7 +281,8 @@
             this.Load += new System.EventHandler(this.MusteriYonetimi_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvMusteriler)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewMusteriler)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridMusteriler)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
@@ -288,7 +298,8 @@
         private System.Windows.Forms.ToolStripMenuItem ürünYönetimiToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem kullanıcıYönetimiToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem çıkışToolStripMenuItem;
-        private System.Windows.Forms.DataGridView dgvMusteriler;
+        private DevExpress.XtraGrid.GridControl gridMusteriler;
+        private DevExpress.XtraGrid.Views.Grid.GridView viewMusteriler;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Label lblId;
         private System.Windows.Forms.TextBox txtSoyadi;

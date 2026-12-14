@@ -29,32 +29,58 @@ namespace UrunSiparisYonetim
 
         private void CenterControls()
         {
-            int spacing = 20;
-            // DataGridView ve GroupBox'ın toplam genişliği
-            int totalWidth = dgvKullanicilar.Width + spacing + groupBox1.Width;
-            
-            // Başlangıç X noktası
-            int startX = (this.ClientSize.Width - totalWidth) / 2;
-            
-            // Sola yaslama kontrolü
-            if (startX < 10) startX = 10;
+            int margin = 12;
+            int spacing = 16;
+            int top = menuStrip1.Bottom + 8;
 
-            // DataGridView Konumu
-            dgvKullanicilar.Left = startX;
-            int dgvY = (this.ClientSize.Height - dgvKullanicilar.Height) / 2;
-            if (dgvY < 40) dgvY = 40; 
-            dgvKullanicilar.Top = dgvY;
+            int neededGroupWidth = groupBox1.Width;
+            int neededGroupHeight = groupBox1.Height;
+            foreach (Control control in groupBox1.Controls)
+            {
+                int right = control.Right + 16;
+                int bottom = control.Bottom + 16;
+                if (right > neededGroupWidth)
+                    neededGroupWidth = right;
+                if (bottom > neededGroupHeight)
+                    neededGroupHeight = bottom;
+            }
+            groupBox1.Width = neededGroupWidth;
+            groupBox1.Height = neededGroupHeight;
 
-            // GroupBox Konumu
-            groupBox1.Left = dgvKullanicilar.Right + spacing;
-            groupBox1.Top = (this.ClientSize.Height - groupBox1.Height) / 2;
+            int neededWidth = margin + 420 + spacing + groupBox1.Width + margin;
+            int neededHeight = top + groupBox1.Height + margin;
+            if (ClientSize.Width < neededWidth || ClientSize.Height < neededHeight)
+            {
+                ClientSize = new System.Drawing.Size(
+                    Math.Max(ClientSize.Width, neededWidth),
+                    Math.Max(ClientSize.Height, neededHeight));
+            }
+
+            int gridWidth = ClientSize.Width - margin - spacing - groupBox1.Width - margin;
+            if (gridWidth < 420)
+                gridWidth = 420;
+            int gridHeight = ClientSize.Height - top - margin;
+            if (gridHeight < groupBox1.Height)
+                gridHeight = groupBox1.Height;
+
+            gridKullanicilar.SetBounds(margin, top, gridWidth, gridHeight);
+            groupBox1.Left = gridKullanicilar.Right + spacing;
+            groupBox1.Top = top + Math.Max(0, (gridKullanicilar.Height - groupBox1.Height) / 2);
         }
 
         KullaniciManager manager = new KullaniciManager();
 
         void Yukle()
         {
-            dgvKullanicilar.DataSource = manager.GetAll();
+            gridKullanicilar.DataSource = manager.GetAll();
+            viewKullanicilar.PopulateColumns();
+            KolonBaslik("Id", "No");
+            KolonBaslik("KullaniciAdi", "Kullanıcı Adı");
+            KolonBaslik("Sifre", "Şifre");
+            KolonBaslik("Email", "E-posta");
+            KolonBaslik("Adi", "Ad");
+            KolonBaslik("Soyadi", "Soyad");
+            KolonBaslik("Aktif", "Aktif");
         }
         void Temizle()
         {
@@ -155,22 +181,33 @@ namespace UrunSiparisYonetim
             }
         }
 
-        private void dgvKullanicilar_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void viewKullanicilar_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
         {
             try
             {
-                lblId.Text = dgvKullanicilar.CurrentRow.Cells[0].Value.ToString();
-                txtKullaniciAdi.Text = dgvKullanicilar.CurrentRow.Cells[1].Value.ToString();
-                if (dgvKullanicilar.CurrentRow.Cells[2].Value != null) txtSifre.Text = dgvKullanicilar.CurrentRow.Cells[2].Value.ToString();
-                txtEmail.Text = dgvKullanicilar.CurrentRow.Cells[3].Value.ToString();
-                txtAdi.Text = dgvKullanicilar.CurrentRow.Cells[4].Value.ToString();
-                txtSoyadi.Text = dgvKullanicilar.CurrentRow.Cells[5].Value.ToString();
-                cbDurum.Checked = Convert.ToBoolean(dgvKullanicilar.CurrentRow.Cells[6].Value);
+                var kullanici = viewKullanicilar.GetFocusedRow() as Kullanici;
+                if (kullanici == null)
+                    return;
+
+                lblId.Text = kullanici.Id.ToString();
+                txtKullaniciAdi.Text = kullanici.KullaniciAdi;
+                txtSifre.Text = kullanici.Sifre;
+                txtEmail.Text = kullanici.Email;
+                txtAdi.Text = kullanici.Adi;
+                txtSoyadi.Text = kullanici.Soyadi;
+                cbDurum.Checked = kullanici.Aktif;
             }
             catch (Exception)
             {
                 MessageBox.Show("Kayıt Atanırken Hata Oluştu!");
             }
+        }
+
+        void KolonBaslik(string alan, string baslik)
+        {
+            var kolon = viewKullanicilar.Columns[alan];
+            if (kolon != null)
+                kolon.Caption = baslik;
         }
 
         private void kategoriYönetimiToolStripMenuItem_Click(object sender, EventArgs e)

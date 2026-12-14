@@ -29,30 +29,54 @@ namespace UrunSiparisYonetim
 
         private void CenterControls()
         {
-            int spacing = 20;
-            // DataGridView ve GroupBox'ın toplam genişliği
-            int totalWidth = dgvMarkalar.Width + spacing + groupBox1.Width;
-            
-            // Başlangıç X noktası
-            int startX = (this.ClientSize.Width - totalWidth) / 2;
-            
-            // Sola yaslama kontrolü
-            if (startX < 10) startX = 10;
+            int margin = 12;
+            int spacing = 16;
+            int top = menuStrip1.Bottom + 8;
 
-            // DataGridView Konumu
-            dgvMarkalar.Left = startX;
-            int dgvY = (this.ClientSize.Height - dgvMarkalar.Height) / 2;
-            if (dgvY < 40) dgvY = 40; 
-            dgvMarkalar.Top = dgvY;
+            int neededGroupWidth = groupBox1.Width;
+            int neededGroupHeight = groupBox1.Height;
+            foreach (Control control in groupBox1.Controls)
+            {
+                int right = control.Right + 16;
+                int bottom = control.Bottom + 16;
+                if (right > neededGroupWidth)
+                    neededGroupWidth = right;
+                if (bottom > neededGroupHeight)
+                    neededGroupHeight = bottom;
+            }
+            groupBox1.Width = neededGroupWidth;
+            groupBox1.Height = neededGroupHeight;
 
-            // GroupBox Konumu
-            groupBox1.Left = dgvMarkalar.Right + spacing;
-            groupBox1.Top = (this.ClientSize.Height - groupBox1.Height) / 2;
+            int neededWidth = margin + 420 + spacing + groupBox1.Width + margin;
+            int neededHeight = top + groupBox1.Height + margin;
+            if (ClientSize.Width < neededWidth || ClientSize.Height < neededHeight)
+            {
+                ClientSize = new System.Drawing.Size(
+                    Math.Max(ClientSize.Width, neededWidth),
+                    Math.Max(ClientSize.Height, neededHeight));
+            }
+
+            int gridWidth = ClientSize.Width - margin - spacing - groupBox1.Width - margin;
+            if (gridWidth < 420)
+                gridWidth = 420;
+            int gridHeight = ClientSize.Height - top - margin;
+            if (gridHeight < groupBox1.Height)
+                gridHeight = groupBox1.Height;
+
+            gridMarkalar.SetBounds(margin, top, gridWidth, gridHeight);
+            groupBox1.Left = gridMarkalar.Right + spacing;
+            groupBox1.Top = top + Math.Max(0, (gridMarkalar.Height - groupBox1.Height) / 2);
         }
         MarkaManager manager = new MarkaManager();
         void Yukle()
         {
-            dgvMarkalar.DataSource = manager.GetAll();
+            gridMarkalar.DataSource = manager.GetAll();
+            viewMarkalar.PopulateColumns();
+            KolonBaslik("Id", "No");
+            KolonBaslik("MarkaAdi", "Marka Adı");
+            KolonBaslik("Aciklamasi", "Açıklama");
+            KolonBaslik("EklenmeTarihi", "Eklenme Tarihi");
+            KolonBaslik("Aktif", "Aktif");
         }
 
         private void MarkaYonetimi_Load(object sender, EventArgs e)
@@ -136,13 +160,24 @@ namespace UrunSiparisYonetim
             else MessageBox.Show("Listeden Silinecek Kayıt Seçiniz!");
         }
        
-        private void dgvMarkalar_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void viewMarkalar_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
         {
-            lblId.Text = dgvMarkalar.CurrentRow.Cells[0].Value.ToString();
-            txtMarkaAdi.Text = dgvMarkalar.CurrentRow.Cells[1].Value.ToString();
-            txtMarkaAciklamasi.Text = dgvMarkalar.CurrentRow.Cells[2].Value.ToString();
-            lblEklenmeTarihi.Text = dgvMarkalar.CurrentRow.Cells[3].Value.ToString();
-            cbDurum.Checked = Convert.ToBoolean(dgvMarkalar.CurrentRow.Cells[4].Value);
+            var marka = viewMarkalar.GetFocusedRow() as Marka;
+            if (marka == null)
+                return;
+
+            lblId.Text = marka.Id.ToString();
+            txtMarkaAdi.Text = marka.MarkaAdi;
+            txtMarkaAciklamasi.Text = marka.Aciklamasi;
+            lblEklenmeTarihi.Text = marka.EklenmeTarihi.ToString();
+            cbDurum.Checked = marka.Aktif;
+        }
+
+        void KolonBaslik(string alan, string baslik)
+        {
+            var kolon = viewMarkalar.Columns[alan];
+            if (kolon != null)
+                kolon.Caption = baslik;
         }
 
         private void kategoriYönetimiToolStripMenuItem_Click(object sender, EventArgs e)

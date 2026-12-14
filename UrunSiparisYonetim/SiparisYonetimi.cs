@@ -29,25 +29,43 @@ namespace UrunSiparisYonetim
 
         private void CenterControls()
         {
-            int spacing = 20;
-            // DataGridView ve GroupBox'ın toplam genişliği
-            int totalWidth = dgvSiparisler.Width + spacing + groupBox1.Width;
-            
-            // Başlangıç X noktası
-            int startX = (this.ClientSize.Width - totalWidth) / 2;
-            
-            // Sola yaslama kontrolü
-            if (startX < 10) startX = 10;
+            int margin = 12;
+            int spacing = 16;
+            int top = 12;
 
-            // DataGridView Konumu
-            dgvSiparisler.Left = startX;
-            int dgvY = (this.ClientSize.Height - dgvSiparisler.Height) / 2;
-            if (dgvY < 40) dgvY = 40; 
-            dgvSiparisler.Top = dgvY;
+            int neededGroupWidth = groupBox1.Width;
+            int neededGroupHeight = groupBox1.Height;
+            foreach (Control control in groupBox1.Controls)
+            {
+                int right = control.Right + 16;
+                int bottom = control.Bottom + 16;
+                if (right > neededGroupWidth)
+                    neededGroupWidth = right;
+                if (bottom > neededGroupHeight)
+                    neededGroupHeight = bottom;
+            }
+            groupBox1.Width = neededGroupWidth;
+            groupBox1.Height = neededGroupHeight;
 
-            // GroupBox Konumu
-            groupBox1.Left = dgvSiparisler.Right + spacing;
-            groupBox1.Top = (this.ClientSize.Height - groupBox1.Height) / 2;
+            int neededWidth = margin + 420 + spacing + groupBox1.Width + margin;
+            int neededHeight = top + groupBox1.Height + margin;
+            if (ClientSize.Width < neededWidth || ClientSize.Height < neededHeight)
+            {
+                ClientSize = new Size(
+                    Math.Max(ClientSize.Width, neededWidth),
+                    Math.Max(ClientSize.Height, neededHeight));
+            }
+
+            int gridWidth = ClientSize.Width - margin - spacing - groupBox1.Width - margin;
+            if (gridWidth < 420)
+                gridWidth = 420;
+            int gridHeight = ClientSize.Height - top - margin;
+            if (gridHeight < groupBox1.Height)
+                gridHeight = groupBox1.Height;
+
+            gridSiparisler.SetBounds(margin, top, gridWidth, gridHeight);
+            groupBox1.Left = gridSiparisler.Right + spacing;
+            groupBox1.Top = top + Math.Max(0, (gridSiparisler.Height - groupBox1.Height) / 2);
         }
 
         SiparisManager manager = new SiparisManager();  
@@ -57,7 +75,30 @@ namespace UrunSiparisYonetim
         void Yukle()
         {
             var siparisler = manager.GetAll().OrderByDescending(s => s.SiparisTarihi).ToList();
-            dgvSiparisler.DataSource = siparisler;
+            gridSiparisler.DataSource = siparisler;
+            viewSiparisler.PopulateColumns();
+            KolonGizle("Urun");
+            KolonGizle("Musteri");
+            KolonBaslik("Id", "No");
+            KolonBaslik("SiparisNo", "Sipariş No");
+            KolonBaslik("MusteriId", "Müşteri No");
+            KolonBaslik("UrunId", "Ürün No");
+            KolonBaslik("Miktar", "Miktar");
+            KolonBaslik("ToplamTutar", "Toplam Tutar");
+            KolonBaslik("Durum", "Durum");
+            KolonBaslik("SiparisTarihi", "Sipariş Tarihi");
+            var tutarKolonu = viewSiparisler.Columns["ToplamTutar"];
+            if (tutarKolonu != null)
+            {
+                tutarKolonu.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+                tutarKolonu.DisplayFormat.FormatString = "c2";
+            }
+            var tarihKolonu = viewSiparisler.Columns["SiparisTarihi"];
+            if (tarihKolonu != null)
+            {
+                tarihKolonu.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+                tarihKolonu.DisplayFormat.FormatString = "dd.MM.yyyy HH:mm";
+            }
 
             cbMusteriler.DataSource = musteri.GetAll();
             cbMusteriler.DisplayMember = "Adi";
@@ -66,36 +107,6 @@ namespace UrunSiparisYonetim
             cbUrunler.DataSource = urun.GetAll(u => u.Aktif == true);
             cbUrunler.DisplayMember = "UrunAdi";
             cbUrunler.ValueMember = "Id";
-
-            // Navigation property kolonlarını kaldır
-            if (dgvSiparisler.Columns["Urun"] != null)
-                dgvSiparisler.Columns.Remove("Urun");
-            if (dgvSiparisler.Columns["Musteri"] != null)
-                dgvSiparisler.Columns.Remove("Musteri");
-
-            // Kolon başlıklarını Türkçeleştir
-            if (dgvSiparisler.Columns["Id"] != null)
-                dgvSiparisler.Columns["Id"].HeaderText = "ID";
-            if (dgvSiparisler.Columns["SiparisNo"] != null)
-                dgvSiparisler.Columns["SiparisNo"].HeaderText = "Sipariş No";
-            if (dgvSiparisler.Columns["MusteriId"] != null)
-                dgvSiparisler.Columns["MusteriId"].HeaderText = "Müşteri ID";
-            if (dgvSiparisler.Columns["UrunId"] != null)
-                dgvSiparisler.Columns["UrunId"].HeaderText = "Ürün ID";
-            if (dgvSiparisler.Columns["Miktar"] != null)
-                dgvSiparisler.Columns["Miktar"].HeaderText = "Miktar";
-            if (dgvSiparisler.Columns["ToplamTutar"] != null)
-            {
-                dgvSiparisler.Columns["ToplamTutar"].HeaderText = "Toplam Tutar";
-                dgvSiparisler.Columns["ToplamTutar"].DefaultCellStyle.Format = "C2";
-            }
-            if (dgvSiparisler.Columns["Durum"] != null)
-                dgvSiparisler.Columns["Durum"].HeaderText = "Durum";
-            if (dgvSiparisler.Columns["SiparisTarihi"] != null)
-            {
-                dgvSiparisler.Columns["SiparisTarihi"].HeaderText = "Sipariş Tarihi";
-                dgvSiparisler.Columns["SiparisTarihi"].DefaultCellStyle.Format = "dd.MM.yyyy HH:mm";
-            }
         }
 
         void Temizle()
@@ -307,11 +318,15 @@ namespace UrunSiparisYonetim
             }
         }
 
-        private void dgvSiparisler_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void viewSiparisler_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
         {
             try
             {
-                var siparis = manager.Get(Convert.ToInt32(dgvSiparisler.CurrentRow.Cells[0].Value));
+                var satir = viewSiparisler.GetFocusedRow() as Siparis;
+                if (satir == null)
+                    return;
+
+                var siparis = manager.Get(satir.Id);
                 txtSiparisNo.Text = siparis.SiparisNo;
                 cbMusteriler.SelectedValue = siparis.MusteriId;
                 cbUrunler.SelectedValue = siparis.UrunId;
@@ -332,12 +347,26 @@ namespace UrunSiparisYonetim
                         cbDurum.SelectedIndex = index;
                 }
                 
-                lblId.Text = dgvSiparisler.CurrentRow.Cells[0].Value.ToString();
+                lblId.Text = siparis.Id.ToString();
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Hata Oluştu! Kayıt Getirilemedi!\n{ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        void KolonGizle(string alan)
+        {
+            var kolon = viewSiparisler.Columns[alan];
+            if (kolon != null)
+                kolon.Visible = false;
+        }
+
+        void KolonBaslik(string alan, string baslik)
+        {
+            var kolon = viewSiparisler.Columns[alan];
+            if (kolon != null)
+                kolon.Caption = baslik;
         }
 
         private void cbUrunler_SelectedIndexChanged(object sender, EventArgs e)

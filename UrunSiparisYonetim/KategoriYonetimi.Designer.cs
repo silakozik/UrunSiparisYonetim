@@ -34,7 +34,8 @@
             this.ürünYönetimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.kullanıcıYönetimiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.çıkışToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.dgvKategoriler = new System.Windows.Forms.DataGridView();
+            this.gridKategoriler = new DevExpress.XtraGrid.GridControl();
+            this.viewKategoriler = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.lblEklenmeTarihi = new System.Windows.Forms.Label();
             this.lblId = new System.Windows.Forms.Label();
@@ -48,7 +49,8 @@
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.menuStrip1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvKategoriler)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridKategoriler)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewKategoriler)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -99,17 +101,24 @@
             this.çıkışToolStripMenuItem.Size = new System.Drawing.Size(53, 24);
             this.çıkışToolStripMenuItem.Text = "Çıkış";
             // 
-            // dgvKategoriler
+            // gridKategoriler
             // 
-            this.dgvKategoriler.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvKategoriler.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvKategoriler.Location = new System.Drawing.Point(12, 31);
-            this.dgvKategoriler.Name = "dgvKategoriler";
-            this.dgvKategoriler.RowHeadersWidth = 51;
-            this.dgvKategoriler.RowTemplate.Height = 24;
-            this.dgvKategoriler.Size = new System.Drawing.Size(607, 420);
-            this.dgvKategoriler.TabIndex = 1;
-            this.dgvKategoriler.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvKategoriler_CellClick);
+            this.gridKategoriler.Location = new System.Drawing.Point(12, 31);
+            this.gridKategoriler.MainView = this.viewKategoriler;
+            this.gridKategoriler.Name = "gridKategoriler";
+            this.gridKategoriler.Size = new System.Drawing.Size(607, 420);
+            this.gridKategoriler.TabIndex = 1;
+            this.gridKategoriler.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
+            this.viewKategoriler});
+            // 
+            // viewKategoriler
+            // 
+            this.viewKategoriler.GridControl = this.gridKategoriler;
+            this.viewKategoriler.Name = "viewKategoriler";
+            this.viewKategoriler.OptionsBehavior.Editable = false;
+            this.viewKategoriler.OptionsView.ColumnAutoWidth = true;
+            this.viewKategoriler.OptionsView.ShowGroupPanel = false;
+            this.viewKategoriler.RowClick += new DevExpress.XtraGrid.Views.Grid.RowClickEventHandler(this.viewKategoriler_RowClick);
             // 
             // groupBox1
             // 
@@ -240,7 +249,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(982, 463);
             this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.dgvKategoriler);
+            this.Controls.Add(this.gridKategoriler);
             this.Controls.Add(this.menuStrip1);
             this.Name = "KategoriYonetimi";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -248,7 +257,8 @@
             this.Load += new System.EventHandler(this.KategoriYonetimi_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvKategoriler)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewKategoriler)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridKategoriler)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
@@ -264,7 +274,8 @@
         private System.Windows.Forms.ToolStripMenuItem ürünYönetimiToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem kullanıcıYönetimiToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem çıkışToolStripMenuItem;
-        private System.Windows.Forms.DataGridView dgvKategoriler;
+        private DevExpress.XtraGrid.GridControl gridKategoriler;
+        private DevExpress.XtraGrid.Views.Grid.GridView viewKategoriler;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
