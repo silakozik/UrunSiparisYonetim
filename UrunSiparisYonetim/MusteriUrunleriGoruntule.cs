@@ -1,7 +1,11 @@
 using BL;
 using Entities;
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace UrunSiparisYonetim
@@ -75,30 +79,7 @@ namespace UrunSiparisYonetim
 
             dgvUrunler.DataSource = urunListesi;
 
-            // Kolon başlıklarını Türkçeleştir
-            if (dgvUrunler.Columns.Count > 0)
-            {
-                dgvUrunler.Columns["Id"].HeaderText = "ID";
-                dgvUrunler.Columns["UrunAdi"].HeaderText = "Ürün Adı";
-                dgvUrunler.Columns["Kategori"].HeaderText = "Kategori";
-                dgvUrunler.Columns["Marka"].HeaderText = "Marka";
-                dgvUrunler.Columns["UrunFiyati"].HeaderText = "Fiyat";
-                dgvUrunler.Columns["Kdv"].HeaderText = "KDV (%)";
-                dgvUrunler.Columns["StokMiktari"].HeaderText = "Stok";
-                dgvUrunler.Columns["Aciklama"].HeaderText = "Açıklama";
-
-                // Fiyat formatı
-                if (dgvUrunler.Columns["UrunFiyati"] != null)
-                {
-                    dgvUrunler.Columns["UrunFiyati"].DefaultCellStyle.Format = "C2";
-                }
-
-                // Stok durumu renklendirme için
-                if (dgvUrunler.Columns["StokMiktari"] != null)
-                {
-                    dgvUrunler.Columns["StokMiktari"].DefaultCellStyle.BackColor = System.Drawing.Color.LightGray;
-                }
-            }
+            KolonlariAyarla();
 
             // Filtreleme için kategori ve marka combobox'larını doldur
             var kategoriler = _kategoriManager.GetAll(k => k.Aktif == true);
@@ -129,6 +110,23 @@ namespace UrunSiparisYonetim
         private void txtArama_TextChanged(object sender, EventArgs e)
         {
             Filtrele();
+        }
+
+        void KolonlariAyarla()
+        {
+            if (dgvUrunler.Columns.Count == 0)
+                return;
+
+            dgvUrunler.Columns["Id"].HeaderText = "ID";
+            dgvUrunler.Columns["UrunAdi"].HeaderText = "Ürün Adı";
+            dgvUrunler.Columns["Kategori"].HeaderText = "Kategori";
+            dgvUrunler.Columns["Marka"].HeaderText = "Marka";
+            dgvUrunler.Columns["UrunFiyati"].HeaderText = "Fiyat";
+            dgvUrunler.Columns["Kdv"].HeaderText = "KDV (%)";
+            dgvUrunler.Columns["StokMiktari"].HeaderText = "Stok";
+            dgvUrunler.Columns["Aciklama"].HeaderText = "Açıklama";
+            dgvUrunler.Columns["UrunFiyati"].DefaultCellStyle.Format = "C2";
+            dgvUrunler.Columns["StokMiktari"].DefaultCellStyle.BackColor = System.Drawing.Color.LightGray;
         }
 
         void Filtrele()
@@ -180,7 +178,80 @@ namespace UrunSiparisYonetim
             cbKategoriFiltre.SelectedIndex = -1;
             cbMarkaFiltre.SelectedIndex = -1;
             txtArama.Text = string.Empty;
+            lblAiDurum.Text = string.Empty;
             Filtrele();
+        }
+
+        AiServis aiServis = new AiServis();
+
+        private async void btnAiAra_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtArama.Text))
+            {
+                lblAiDurum.Text = "Önce arama kutusuna bir cümle yazın.";
+                return;
+            }
+
+            btnAiAra.Enabled = false;
+            lblAiDurum.Text = "Aranıyor...";
+            try
+            {
+                var urunler = _urunManager.GetAll(u => u.Aktif == true);
+                if (cbKategoriFiltre.SelectedItem is Kategori seciliKategori)
+                    urunler = urunler.Where(u => u.KategoriId == seciliKategori.Id).ToList();
+                if (cbMarkaFiltre.SelectedItem is Marka seciliMarka)
+                    urunler = urunler.Where(u => u.MarkaId == seciliMarka.Id).ToList();
+
+                var liste = new StringBuilder();
+                foreach (var urun in urunler)
+                {
+                    liste.Append(urun.Id).Append(" | ")
+                        .Append(urun.UrunAdi).Append(" | ")
+                        .Append(urun.Kategori?.KategoriAdi).Append(" | ")
+                        .Append(urun.Marka?.MarkaAdi).Append(" | ")
+                        .Append(urun.UrunFiyati).Append(" | stok ")
+                        .Append(urun.StokMiktari).Append(" | ")
+                        .Append(urun.Aciklama).AppendLine();
+                }
+
+                string istek =
+                    "Aşağıdaki ürün listesinden müşterinin isteğine uyan ürünlerin yalnızca Id değerlerini virgülle ayırarak yaz. " +
+                    "Başka açıklama yazma. Uyan ürün yoksa 0 yaz.\r\n" +
+                    "İstek: " + txtArama.Text.Trim() + "\r\n" +
+                    "Ürünler:\r\n" + liste;
+
+                string cevap = await aiServis.Sor(istek);
+                var idler = new List<int>();
+                foreach (Match eslesme in Regex.Matches(cevap, @"\d+"))
+                {
+                    int id;
+                    if (int.TryParse(eslesme.Value, out id) && id > 0 && !idler.Contains(id))
+                        idler.Add(id);
+                }
+
+                var bulunan = urunler.Where(u => idler.Contains(u.Id)).ToList();
+                dgvUrunler.DataSource = bulunan.Select(u => new
+                {
+                    u.Id,
+                    u.UrunAdi,
+                    Kategori = u.Kategori?.KategoriAdi ?? "Bilinmiyor",
+                    Marka = u.Marka?.MarkaAdi ?? "Bilinmiyor",
+                    u.UrunFiyati,
+                    u.Kdv,
+                    u.StokMiktari,
+                    u.Aciklama
+                }).ToList();
+                KolonlariAyarla();
+                lblAiDurum.Text = bulunan.Count + " ürün bulundu.";
+            }
+            catch (Exception ex)
+            {
+                lblAiDurum.Text = ex.Message;
+            }
+            finally
+            {
+                btnAiAra.Enabled = true;
+            }
         }
 
         private void btnKapat_Click(object sender, EventArgs e)
