@@ -39,6 +39,11 @@
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.lblId = new System.Windows.Forms.Label();
             this.lblEklenmeTarihi = new System.Windows.Forms.Label();
+            this.labelAi = new System.Windows.Forms.Label();
+            this.txtAiSoru = new System.Windows.Forms.TextBox();
+            this.btnAiAra = new System.Windows.Forms.Button();
+            this.btnAiOzet = new System.Windows.Forms.Button();
+            this.txtAiCevap = new System.Windows.Forms.TextBox();
             this.txtIskonto = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
@@ -137,6 +142,11 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.txtAiCevap);
+            this.groupBox1.Controls.Add(this.btnAiOzet);
+            this.groupBox1.Controls.Add(this.btnAiAra);
+            this.groupBox1.Controls.Add(this.txtAiSoru);
+            this.groupBox1.Controls.Add(this.labelAi);
             this.groupBox1.Controls.Add(this.lblId);
             this.groupBox1.Controls.Add(this.lblEklenmeTarihi);
             this.groupBox1.Controls.Add(this.txtIskonto);
@@ -164,7 +174,7 @@
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Location = new System.Drawing.Point(849, 31);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(328, 456);
+            this.groupBox1.Size = new System.Drawing.Size(328, 620);
             this.groupBox1.TabIndex = 4;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Ürün Bilgileri";
@@ -317,7 +327,7 @@
             // 
             // btnSil
             // 
-            this.btnSil.Location = new System.Drawing.Point(209, 427);
+            this.btnSil.Location = new System.Drawing.Point(209, 580);
             this.btnSil.Name = "btnSil";
             this.btnSil.Size = new System.Drawing.Size(92, 23);
             this.btnSil.TabIndex = 8;
@@ -327,7 +337,7 @@
             // 
             // btnGuncelle
             // 
-            this.btnGuncelle.Location = new System.Drawing.Point(112, 427);
+            this.btnGuncelle.Location = new System.Drawing.Point(112, 580);
             this.btnGuncelle.Name = "btnGuncelle";
             this.btnGuncelle.Size = new System.Drawing.Size(92, 23);
             this.btnGuncelle.TabIndex = 7;
@@ -337,7 +347,7 @@
             // 
             // btnEkle
             // 
-            this.btnEkle.Location = new System.Drawing.Point(15, 427);
+            this.btnEkle.Location = new System.Drawing.Point(15, 580);
             this.btnEkle.Name = "btnEkle";
             this.btnEkle.Size = new System.Drawing.Size(92, 23);
             this.btnEkle.TabIndex = 6;
@@ -390,6 +400,52 @@
             this.label1.Size = new System.Drawing.Size(58, 16);
             this.label1.TabIndex = 0;
             this.label1.Text = "Ürün Adı";
+            // 
+            // labelAi
+            // 
+            this.labelAi.AutoSize = true;
+            this.labelAi.Location = new System.Drawing.Point(19, 414);
+            this.labelAi.Name = "labelAi";
+            this.labelAi.Size = new System.Drawing.Size(70, 16);
+            this.labelAi.TabIndex = 25;
+            this.labelAi.Text = "Yapay zeka";
+            // 
+            // txtAiSoru
+            // 
+            this.txtAiSoru.Location = new System.Drawing.Point(19, 436);
+            this.txtAiSoru.Name = "txtAiSoru";
+            this.txtAiSoru.Size = new System.Drawing.Size(290, 22);
+            this.txtAiSoru.TabIndex = 26;
+            // 
+            // btnAiAra
+            // 
+            this.btnAiAra.Location = new System.Drawing.Point(19, 466);
+            this.btnAiAra.Name = "btnAiAra";
+            this.btnAiAra.Size = new System.Drawing.Size(140, 28);
+            this.btnAiAra.TabIndex = 27;
+            this.btnAiAra.Text = "Doğal dille ara";
+            this.btnAiAra.UseVisualStyleBackColor = true;
+            this.btnAiAra.Click += new System.EventHandler(this.btnAiAra_Click);
+            // 
+            // btnAiOzet
+            // 
+            this.btnAiOzet.Location = new System.Drawing.Point(169, 466);
+            this.btnAiOzet.Name = "btnAiOzet";
+            this.btnAiOzet.Size = new System.Drawing.Size(140, 28);
+            this.btnAiOzet.TabIndex = 28;
+            this.btnAiOzet.Text = "Açıklamayı özetle";
+            this.btnAiOzet.UseVisualStyleBackColor = true;
+            this.btnAiOzet.Click += new System.EventHandler(this.btnAiOzet_Click);
+            // 
+            // txtAiCevap
+            // 
+            this.txtAiCevap.Location = new System.Drawing.Point(19, 502);
+            this.txtAiCevap.Multiline = true;
+            this.txtAiCevap.Name = "txtAiCevap";
+            this.txtAiCevap.ReadOnly = true;
+            this.txtAiCevap.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtAiCevap.Size = new System.Drawing.Size(290, 68);
+            this.txtAiCevap.TabIndex = 29;
             // 
             // UrunYonetimi
             // 
@@ -450,5 +506,10 @@
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label lblId;
         private System.Windows.Forms.Label lblEklenmeTarihi;
+        private System.Windows.Forms.Label labelAi;
+        private System.Windows.Forms.TextBox txtAiSoru;
+        private System.Windows.Forms.Button btnAiAra;
+        private System.Windows.Forms.Button btnAiOzet;
+        private System.Windows.Forms.TextBox txtAiCevap;
     }
 }

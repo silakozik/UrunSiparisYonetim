@@ -1,6 +1,11 @@
 ﻿using BL;
 using Entities;
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace UrunSiparisYonetim
@@ -350,6 +355,96 @@ namespace UrunSiparisYonetim
         private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
 
+        }
+
+        AiServis aiServis = new AiServis();
+
+        private async void btnAiAra_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtAiSoru.Text))
+            {
+                Yukle();
+                txtAiCevap.Text = "Arama kutusu boş. Tüm ürünler gösterildi.";
+                return;
+            }
+
+            btnAiAra.Enabled = false;
+            txtAiCevap.Text = "Aranıyor...";
+            try
+            {
+                var urunler = manager.GetAll();
+                var liste = new StringBuilder();
+                foreach (var urun in urunler)
+                {
+                    liste.Append(urun.Id).Append(" | ")
+                        .Append(urun.UrunAdi).Append(" | ")
+                        .Append(urun.UrunFiyati).Append(" | stok ")
+                        .Append(urun.StokMiktari).Append(" | ")
+                        .Append(urun.Aciklama).AppendLine();
+                }
+
+                string istek =
+                    "Aşağıdaki ürün listesinden kullanıcının isteğine uyan ürünlerin yalnızca Id değerlerini virgülle ayırarak yaz. " +
+                    "Başka açıklama yazma. Uyan ürün yoksa 0 yaz.\r\n" +
+                    "İstek: " + txtAiSoru.Text.Trim() + "\r\n" +
+                    "Ürünler:\r\n" + liste;
+
+                string cevap = await aiServis.Sor(istek);
+                var idler = new List<int>();
+                foreach (Match eslesme in Regex.Matches(cevap, @"\d+"))
+                {
+                    int id;
+                    if (int.TryParse(eslesme.Value, out id) && id > 0 && !idler.Contains(id))
+                        idler.Add(id);
+                }
+
+                var bulunan = urunler.Where(u => idler.Contains(u.Id)).ToList();
+                gridControl1.DataSource = bulunan;
+                gridView1.PopulateColumns();
+                KolonGizle("Kategori");
+                KolonGizle("Marka");
+                KolonBaslik("Id", "No");
+                KolonBaslik("UrunAdi", "Ürün Adı");
+                KolonBaslik("UrunFiyati", "Ürün Fiyatı");
+                KolonBaslik("StokMiktari", "Stok");
+                txtAiCevap.Text = bulunan.Count + " ürün bulundu.";
+            }
+            catch (Exception ex)
+            {
+                txtAiCevap.Text = ex.Message;
+            }
+            finally
+            {
+                btnAiAra.Enabled = true;
+            }
+        }
+
+        private async void btnAiOzet_Click(object sender, EventArgs e)
+        {
+            if (lblId.Text == "0")
+            {
+                txtAiCevap.Text = "Önce listeden bir ürün seçin.";
+                return;
+            }
+
+            btnAiOzet.Enabled = false;
+            txtAiCevap.Text = "Özetleniyor...";
+            try
+            {
+                string istek =
+                    "Bu ürün açıklamasını Türkçe, en fazla iki cümlelik kısa bir satış özeti olarak yaz. Başka bir şey yazma.\r\n" +
+                    "Ürün: " + txtUrunAdi.Text + "\r\n" +
+                    "Açıklama: " + rtbUrunAciklamasi.Text;
+                txtAiCevap.Text = await aiServis.Sor(istek);
+            }
+            catch (Exception ex)
+            {
+                txtAiCevap.Text = ex.Message;
+            }
+            finally
+            {
+                btnAiOzet.Enabled = true;
+            }
         }
     }
 }
