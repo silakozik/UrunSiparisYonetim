@@ -28,24 +28,33 @@ namespace UrunSiparisYonetim
         /// </summary>
         private void InitializeComponent()
         {
-            this.dgvSiparisler = new System.Windows.Forms.DataGridView();
+            this.gridSiparisler = new DevExpress.XtraGrid.GridControl();
+            this.viewSiparisler = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.lblToplamSiparis = new System.Windows.Forms.Label();
             this.lblToplamTutar = new System.Windows.Forms.Label();
             this.btnKapat = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvSiparisler)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridSiparisler)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewSiparisler)).BeginInit();
             this.SuspendLayout();
             // 
-            // dgvSiparisler
+            // gridSiparisler
             // 
-            this.dgvSiparisler.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
-            this.dgvSiparisler.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvSiparisler.Location = new System.Drawing.Point(12, 14);
-            this.dgvSiparisler.Name = "dgvSiparisler";
-            this.dgvSiparisler.RowHeadersWidth = 51;
-            this.dgvSiparisler.RowTemplate.Height = 24;
-            this.dgvSiparisler.Size = new System.Drawing.Size(900, 400);
-            this.dgvSiparisler.TabIndex = 0;
-            this.dgvSiparisler.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSiparisler_CellClick);
+            this.gridSiparisler.Location = new System.Drawing.Point(12, 14);
+            this.gridSiparisler.MainView = this.viewSiparisler;
+            this.gridSiparisler.Name = "gridSiparisler";
+            this.gridSiparisler.Size = new System.Drawing.Size(900, 400);
+            this.gridSiparisler.TabIndex = 0;
+            this.gridSiparisler.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
+            this.viewSiparisler});
+            // 
+            // viewSiparisler
+            // 
+            this.viewSiparisler.GridControl = this.gridSiparisler;
+            this.viewSiparisler.Name = "viewSiparisler";
+            this.viewSiparisler.OptionsBehavior.Editable = false;
+            this.viewSiparisler.OptionsView.ColumnAutoWidth = true;
+            this.viewSiparisler.OptionsView.ShowGroupPanel = false;
+            this.viewSiparisler.RowClick += new DevExpress.XtraGrid.Views.Grid.RowClickEventHandler(this.viewSiparisler_RowClick);
             // 
             // lblToplamSiparis
             // 
@@ -85,10 +94,12 @@ namespace UrunSiparisYonetim
             this.Controls.Add(this.btnKapat);
             this.Controls.Add(this.lblToplamTutar);
             this.Controls.Add(this.lblToplamSiparis);
-            this.Controls.Add(this.dgvSiparisler);
+            this.Controls.Add(this.gridSiparisler);
             this.Name = "MusteriSiparislerim";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Siparişlerim";
+            ((System.ComponentModel.ISupportInitialize)(this.viewSiparisler)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridSiparisler)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -96,7 +107,8 @@ namespace UrunSiparisYonetim
 
         #endregion
 
-        private System.Windows.Forms.DataGridView dgvSiparisler;
+        private DevExpress.XtraGrid.GridControl gridSiparisler;
+        private DevExpress.XtraGrid.Views.Grid.GridView viewSiparisler;
         private System.Windows.Forms.Label lblToplamSiparis;
         private System.Windows.Forms.Label lblToplamTutar;
         private System.Windows.Forms.Button btnKapat;

@@ -28,7 +28,8 @@ namespace UrunSiparisYonetim
         /// </summary>
         private void InitializeComponent()
         {
-            this.dgvUrunler = new System.Windows.Forms.DataGridView();
+            this.gridUrunler = new DevExpress.XtraGrid.GridControl();
+            this.viewUrunler = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.btnFiltreleriTemizle = new System.Windows.Forms.Button();
             this.btnAiAra = new System.Windows.Forms.Button();
@@ -40,21 +41,29 @@ namespace UrunSiparisYonetim
             this.cbKategoriFiltre = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
             this.btnKapat = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvUrunler)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridUrunler)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.viewUrunler)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
-            // dgvUrunler
+            // gridUrunler
             // 
-            this.dgvUrunler.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
-            this.dgvUrunler.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvUrunler.Location = new System.Drawing.Point(12, 120);
-            this.dgvUrunler.Name = "dgvUrunler";
-            this.dgvUrunler.RowHeadersWidth = 51;
-            this.dgvUrunler.RowTemplate.Height = 24;
-            this.dgvUrunler.Size = new System.Drawing.Size(1000, 400);
-            this.dgvUrunler.TabIndex = 0;
-            this.dgvUrunler.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvUrunler_CellClick);
+            this.gridUrunler.Location = new System.Drawing.Point(12, 120);
+            this.gridUrunler.MainView = this.viewUrunler;
+            this.gridUrunler.Name = "gridUrunler";
+            this.gridUrunler.Size = new System.Drawing.Size(1000, 400);
+            this.gridUrunler.TabIndex = 0;
+            this.gridUrunler.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
+            this.viewUrunler});
+            // 
+            // viewUrunler
+            // 
+            this.viewUrunler.GridControl = this.gridUrunler;
+            this.viewUrunler.Name = "viewUrunler";
+            this.viewUrunler.OptionsBehavior.Editable = false;
+            this.viewUrunler.OptionsView.ColumnAutoWidth = true;
+            this.viewUrunler.OptionsView.ShowGroupPanel = false;
+            this.viewUrunler.RowClick += new DevExpress.XtraGrid.Views.Grid.RowClickEventHandler(this.viewUrunler_RowClick);
             // 
             // groupBox1
             // 
@@ -173,17 +182,20 @@ namespace UrunSiparisYonetim
             this.ClientSize = new System.Drawing.Size(1024, 582);
             this.Controls.Add(this.btnKapat);
             this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.dgvUrunler);
+            this.Controls.Add(this.gridUrunler);
             this.Name = "MusteriUrunleriGoruntule";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Ürünleri Görüntüle";
+            ((System.ComponentModel.ISupportInitialize)(this.viewUrunler)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridUrunler)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private System.Windows.Forms.DataGridView dgvUrunler;
+        private DevExpress.XtraGrid.GridControl gridUrunler;
+        private DevExpress.XtraGrid.Views.Grid.GridView viewUrunler;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.ComboBox cbKategoriFiltre;

@@ -35,23 +35,23 @@ namespace UrunSiparisYonetim
         {
             int spacing = 15;
             // Toplam yükseklik
-            int totalHeight = dgvSiparisler.Height + spacing + lblToplamSiparis.Height + 5; 
+            int totalHeight = gridSiparisler.Height + spacing + lblToplamSiparis.Height + 5; 
             // Label'lar ve button aynı hizada yaklaşık olarak
             int startY = (this.ClientSize.Height - totalHeight) / 2;
             if (startY < 10) startY = 10;
 
             // X ortalama
-            int startX_Grid = (this.ClientSize.Width - dgvSiparisler.Width) / 2;
+            int startX_Grid = (this.ClientSize.Width - gridSiparisler.Width) / 2;
             
             // Konumlandırma
-            dgvSiparisler.Location = new System.Drawing.Point(startX_Grid, startY);
+            gridSiparisler.Location = new System.Drawing.Point(startX_Grid, startY);
             
             // Altbilgiler
-            int bottomY = dgvSiparisler.Bottom + spacing;
+            int bottomY = gridSiparisler.Bottom + spacing;
             lblToplamSiparis.Location = new System.Drawing.Point(startX_Grid, bottomY + 10);
             lblToplamTutar.Location = new System.Drawing.Point(lblToplamSiparis.Right + 20, bottomY + 10);
             
-            btnKapat.Location = new System.Drawing.Point(dgvSiparisler.Right - btnKapat.Width, bottomY);
+            btnKapat.Location = new System.Drawing.Point(gridSiparisler.Right - btnKapat.Width, bottomY);
         }
 
         void Yukle()
@@ -61,7 +61,7 @@ namespace UrunSiparisYonetim
                 .OrderByDescending(s => s.SiparisTarihi)
                 .ToList();
 
-            // DataGridView için özel bir liste oluştur
+            // Grid için özel bir liste oluştur
             var siparisListesi = siparisler.Select(s => new
             {
                 s.Id,
@@ -73,30 +73,22 @@ namespace UrunSiparisYonetim
                 s.SiparisTarihi
             }).ToList();
 
-            dgvSiparisler.DataSource = siparisListesi;
+            gridSiparisler.DataSource = siparisListesi;
+            viewSiparisler.PopulateColumns();
 
-            // Kolon başlıklarını Türkçeleştir
-            if (dgvSiparisler.Columns.Count > 0)
+            if (viewSiparisler.Columns.Count > 0)
             {
-                dgvSiparisler.Columns["Id"].HeaderText = "ID";
-                dgvSiparisler.Columns["SiparisNo"].HeaderText = "Sipariş No";
-                dgvSiparisler.Columns["UrunAdi"].HeaderText = "Ürün";
-                dgvSiparisler.Columns["Miktar"].HeaderText = "Miktar";
-                dgvSiparisler.Columns["ToplamTutar"].HeaderText = "Toplam Tutar";
-                dgvSiparisler.Columns["Durum"].HeaderText = "Durum";
-                dgvSiparisler.Columns["SiparisTarihi"].HeaderText = "Sipariş Tarihi";
-
-                // Toplam tutar formatı
-                if (dgvSiparisler.Columns["ToplamTutar"] != null)
-                {
-                    dgvSiparisler.Columns["ToplamTutar"].DefaultCellStyle.Format = "C2";
-                }
-
-                // Tarih formatı
-                if (dgvSiparisler.Columns["SiparisTarihi"] != null)
-                {
-                    dgvSiparisler.Columns["SiparisTarihi"].DefaultCellStyle.Format = "dd.MM.yyyy HH:mm";
-                }
+                viewSiparisler.Columns["Id"].Caption = "ID";
+                viewSiparisler.Columns["SiparisNo"].Caption = "Sipariş No";
+                viewSiparisler.Columns["UrunAdi"].Caption = "Ürün";
+                viewSiparisler.Columns["Miktar"].Caption = "Miktar";
+                viewSiparisler.Columns["ToplamTutar"].Caption = "Toplam Tutar";
+                viewSiparisler.Columns["Durum"].Caption = "Durum";
+                viewSiparisler.Columns["SiparisTarihi"].Caption = "Sipariş Tarihi";
+                viewSiparisler.Columns["ToplamTutar"].DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+                viewSiparisler.Columns["ToplamTutar"].DisplayFormat.FormatString = "c2";
+                viewSiparisler.Columns["SiparisTarihi"].DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+                viewSiparisler.Columns["SiparisTarihi"].DisplayFormat.FormatString = "dd.MM.yyyy HH:mm";
             }
 
             // Toplam sipariş sayısı ve toplam tutar
@@ -111,13 +103,13 @@ namespace UrunSiparisYonetim
             this.Close();
         }
 
-        private void dgvSiparisler_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void viewSiparisler_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
         {
-            if (e.RowIndex >= 0 && dgvSiparisler.CurrentRow != null)
+            if (e.RowHandle >= 0)
             {
                 try
                 {
-                    int siparisId = Convert.ToInt32(dgvSiparisler.CurrentRow.Cells["Id"].Value);
+                    int siparisId = Convert.ToInt32(viewSiparisler.GetFocusedRowCellValue("Id"));
                     var siparis = _siparisManager.Get(siparisId);
                     
                     if (siparis != null)

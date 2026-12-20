@@ -41,20 +41,20 @@ namespace UrunSiparisYonetim
         {
             int spacing = 15;
             // Toplam içerik yüksekliği
-            int totalHeight = groupBox1.Height + spacing + dgvUrunler.Height + spacing + btnKapat.Height;
+            int totalHeight = groupBox1.Height + spacing + gridUrunler.Height + spacing + btnKapat.Height;
             int startY = (this.ClientSize.Height - totalHeight) / 2;
             if (startY < 10) startY = 10;
 
             // X Ekseninde Ortalama
             int startX_Group = (this.ClientSize.Width - groupBox1.Width) / 2;
-            int startX_Grid = (this.ClientSize.Width - dgvUrunler.Width) / 2;
+            int startX_Grid = (this.ClientSize.Width - gridUrunler.Width) / 2;
             
             // Konumlandırma
             groupBox1.Location = new System.Drawing.Point(startX_Group, startY);
             
-            dgvUrunler.Location = new System.Drawing.Point(startX_Grid, groupBox1.Bottom + spacing);
+            gridUrunler.Location = new System.Drawing.Point(startX_Grid, groupBox1.Bottom + spacing);
             
-            btnKapat.Location = new System.Drawing.Point(dgvUrunler.Right - btnKapat.Width, dgvUrunler.Bottom + spacing);
+            btnKapat.Location = new System.Drawing.Point(gridUrunler.Right - btnKapat.Width, gridUrunler.Bottom + spacing);
         }
 
         void Yukle()
@@ -64,7 +64,7 @@ namespace UrunSiparisYonetim
                 .OrderBy(u => u.UrunAdi)
                 .ToList();
 
-            // DataGridView için özel bir liste oluştur
+            // Grid için özel bir liste oluştur
             var urunListesi = aktifUrunler.Select(u => new
             {
                 u.Id,
@@ -77,7 +77,7 @@ namespace UrunSiparisYonetim
                 u.Aciklama
             }).ToList();
 
-            dgvUrunler.DataSource = urunListesi;
+            gridUrunler.DataSource = urunListesi;
 
             KolonlariAyarla();
 
@@ -114,19 +114,20 @@ namespace UrunSiparisYonetim
 
         void KolonlariAyarla()
         {
-            if (dgvUrunler.Columns.Count == 0)
+            viewUrunler.PopulateColumns();
+            if (viewUrunler.Columns.Count == 0)
                 return;
 
-            dgvUrunler.Columns["Id"].HeaderText = "ID";
-            dgvUrunler.Columns["UrunAdi"].HeaderText = "Ürün Adı";
-            dgvUrunler.Columns["Kategori"].HeaderText = "Kategori";
-            dgvUrunler.Columns["Marka"].HeaderText = "Marka";
-            dgvUrunler.Columns["UrunFiyati"].HeaderText = "Fiyat";
-            dgvUrunler.Columns["Kdv"].HeaderText = "KDV (%)";
-            dgvUrunler.Columns["StokMiktari"].HeaderText = "Stok";
-            dgvUrunler.Columns["Aciklama"].HeaderText = "Açıklama";
-            dgvUrunler.Columns["UrunFiyati"].DefaultCellStyle.Format = "C2";
-            dgvUrunler.Columns["StokMiktari"].DefaultCellStyle.BackColor = System.Drawing.Color.LightGray;
+            viewUrunler.Columns["Id"].Caption = "ID";
+            viewUrunler.Columns["UrunAdi"].Caption = "Ürün Adı";
+            viewUrunler.Columns["Kategori"].Caption = "Kategori";
+            viewUrunler.Columns["Marka"].Caption = "Marka";
+            viewUrunler.Columns["UrunFiyati"].Caption = "Fiyat";
+            viewUrunler.Columns["Kdv"].Caption = "KDV (%)";
+            viewUrunler.Columns["StokMiktari"].Caption = "Stok";
+            viewUrunler.Columns["Aciklama"].Caption = "Açıklama";
+            viewUrunler.Columns["UrunFiyati"].DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            viewUrunler.Columns["UrunFiyati"].DisplayFormat.FormatString = "c2";
         }
 
         void Filtrele()
@@ -157,7 +158,7 @@ namespace UrunSiparisYonetim
                 ).ToList();
             }
 
-            // DataGridView'i güncelle
+            // Grid'i güncelle
             var urunListesi = tumUrunler.Select(u => new
             {
                 u.Id,
@@ -170,7 +171,8 @@ namespace UrunSiparisYonetim
                 u.Aciklama
             }).ToList();
 
-            dgvUrunler.DataSource = urunListesi;
+            gridUrunler.DataSource = urunListesi;
+            KolonlariAyarla();
         }
 
         private void btnFiltreleriTemizle_Click(object sender, EventArgs e)
@@ -230,7 +232,7 @@ namespace UrunSiparisYonetim
                 }
 
                 var bulunan = urunler.Where(u => idler.Contains(u.Id)).ToList();
-                dgvUrunler.DataSource = bulunan.Select(u => new
+                gridUrunler.DataSource = bulunan.Select(u => new
                 {
                     u.Id,
                     u.UrunAdi,
@@ -259,13 +261,13 @@ namespace UrunSiparisYonetim
             this.Close();
         }
 
-        private void dgvUrunler_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void viewUrunler_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
         {
-            if (e.RowIndex >= 0 && dgvUrunler.CurrentRow != null)
+            if (e.RowHandle >= 0)
             {
                 try
                 {
-                    int urunId = Convert.ToInt32(dgvUrunler.CurrentRow.Cells["Id"].Value);
+                    int urunId = Convert.ToInt32(viewUrunler.GetFocusedRowCellValue("Id"));
                     var urun = _urunManager.Get(urunId);
                     
                     if (urun != null)
