@@ -272,16 +272,10 @@ namespace UrunSiparisYonetim
                     
                     if (urun != null)
                     {
-                        // Detay bilgilerini göster
-                        string detay = $"Ürün Adı: {urun.UrunAdi}\n" +
-                                      $"Kategori: {urun.Kategori?.KategoriAdi ?? "Bilinmiyor"}\n" +
-                                      $"Marka: {urun.Marka?.MarkaAdi ?? "Bilinmiyor"}\n" +
-                                      $"Fiyat: {urun.UrunFiyati:C}\n" +
-                                      $"KDV: %{urun.Kdv}\n" +
-                                      $"Stok: {urun.StokMiktari}\n" +
-                                      $"Açıklama: {urun.Aciklama ?? "Açıklama yok"}";
-
-                        MessageBox.Show(detay, "Ürün Detayı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        using (UrunDetayForm detayForm = new UrunDetayForm(urun))
+                        {
+                            detayForm.ShowDialog(this);
+                        }
                     }
                 }
                 catch (Exception ex)

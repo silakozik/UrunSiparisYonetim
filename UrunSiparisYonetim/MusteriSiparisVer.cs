@@ -57,6 +57,7 @@ namespace UrunSiparisYonetim
             cbUrunler.ValueMember = "Id";
             cbUrunler.DataSource = aktifUrunler;
             cbUrunler.SelectedIndex = -1;
+            UrunGorselYardimcisi.Goster(pbUrunResim, null);
 
             // Varsayılan değerler
             txtMiktar.Text = "1";
@@ -75,8 +76,13 @@ namespace UrunSiparisYonetim
                     lblUrunFiyati.Text = $"Birim Fiyat: {urun.UrunFiyati:C}";
                     lblStokMiktari.Text = $"Stok: {urun.StokMiktari}";
                     lblKdv.Text = $"KDV: %{urun.Kdv}";
+                    UrunGorselYardimcisi.Goster(pbUrunResim, urun.ResimYolu);
                     txtMiktar_TextChanged(null, null);
                 }
+            }
+            else
+            {
+                UrunGorselYardimcisi.Goster(pbUrunResim, null);
             }
         }
 

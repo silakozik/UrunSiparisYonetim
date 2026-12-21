@@ -41,11 +41,14 @@ namespace UrunSiparisYonetim
             this.label1 = new System.Windows.Forms.Label();
             this.btnSiparisVer = new System.Windows.Forms.Button();
             this.btnIptal = new System.Windows.Forms.Button();
+            this.pbUrunResim = new System.Windows.Forms.PictureBox();
             this.groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbUrunResim)).BeginInit();
             this.SuspendLayout();
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.pbUrunResim);
             this.groupBox1.Controls.Add(this.lblToplamTutar);
             this.groupBox1.Controls.Add(this.lblBakiye);
             this.groupBox1.Controls.Add(this.lblKdv);
@@ -58,7 +61,7 @@ namespace UrunSiparisYonetim
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Location = new System.Drawing.Point(32, 25);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(500, 280);
+            this.groupBox1.Size = new System.Drawing.Size(680, 280);
             this.groupBox1.TabIndex = 0;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Sipariş Bilgileri";
@@ -170,17 +173,28 @@ namespace UrunSiparisYonetim
             this.btnIptal.UseVisualStyleBackColor = true;
             this.btnIptal.Click += new System.EventHandler(this.btnIptal_Click);
             // 
+            // pbUrunResim
+            // 
+            this.pbUrunResim.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pbUrunResim.Location = new System.Drawing.Point(430, 40);
+            this.pbUrunResim.Name = "pbUrunResim";
+            this.pbUrunResim.Size = new System.Drawing.Size(220, 200);
+            this.pbUrunResim.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbUrunResim.TabIndex = 10;
+            this.pbUrunResim.TabStop = false;
+            // 
             // MusteriSiparisVer
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(580, 400);
+            this.ClientSize = new System.Drawing.Size(760, 400);
             this.Controls.Add(this.btnIptal);
             this.Controls.Add(this.btnSiparisVer);
             this.Controls.Add(this.groupBox1);
             this.Name = "MusteriSiparisVer";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Sipariş Ver";
+            ((System.ComponentModel.ISupportInitialize)(this.pbUrunResim)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -200,6 +214,7 @@ namespace UrunSiparisYonetim
         private System.Windows.Forms.Label lblBakiye;
         private System.Windows.Forms.Button btnSiparisVer;
         private System.Windows.Forms.Button btnIptal;
+        private System.Windows.Forms.PictureBox pbUrunResim;
     }
 }
 

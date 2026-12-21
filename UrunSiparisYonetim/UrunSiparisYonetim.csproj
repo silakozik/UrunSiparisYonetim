@@ -212,6 +212,10 @@
       <DependentUpon>UrunYonetimi.cs</DependentUpon>
     </Compile>
     <Compile Include="ThemeManager.cs" />
+    <Compile Include="UrunGorselYardimcisi.cs" />
+    <Compile Include="UrunDetayForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <EmbeddedResource Include="Giris.resx">
       <DependentUpon>Giris.cs</DependentUpon>
     </EmbeddedResource>
