@@ -2,6 +2,8 @@
 using Entities;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -67,13 +69,17 @@ namespace UrunSiparisYonetim
         }
         UrunManager manager =new UrunManager();
         KategoriManager kategoriManager = new KategoriManager();    
-        MarkaManager markaManager = new MarkaManager(); 
+        MarkaManager markaManager = new MarkaManager();
+        string secilenResimKaynakYolu;
+        string mevcutResimYolu;
+        bool gorselKaldirildi;
         void Yukle()
         {
             gridControl1.DataSource = manager.GetAll();
             gridView1.PopulateColumns();
             KolonGizle("Kategori");
             KolonGizle("Marka");
+            KolonGizle("ResimYolu");
             KolonBaslik("Id", "No");
             KolonBaslik("KategoriId", "Kategori No");
             KolonBaslik("MarkaId", "Marka No");
@@ -105,6 +111,10 @@ namespace UrunSiparisYonetim
             rtbUrunAciklamasi.Text = string.Empty;
             lblId.Text = "0";
             lblEklenmeTarihi.Text = string.Empty;
+            secilenResimKaynakYolu = null;
+            mevcutResimYolu = null;
+            gorselKaldirildi = false;
+            GorselGoster(null);
         }
         private void UrunYonetimi_Load(object sender, EventArgs e)
         {
@@ -159,6 +169,7 @@ namespace UrunSiparisYonetim
                         ToptanFiyat = urunFiyati, // Toptan fiyatı şimdilik ürün fiyatı ile aynı
                         KategoriId = Convert.ToInt32(cbUrunKategorisi.SelectedValue),
                         MarkaId = Convert.ToInt32(cbUrunMarkasi.SelectedValue),
+                        ResimYolu = ResmiKaydet(),
                     }
                     );
 
@@ -214,6 +225,7 @@ namespace UrunSiparisYonetim
                         ToptanFiyat = urunFiyati,
                         KategoriId = Convert.ToInt32(cbUrunKategorisi.SelectedValue),
                         MarkaId = Convert.ToInt32(cbUrunMarkasi.SelectedValue),
+                        ResimYolu = GuncelResimYolu(),
                     }
                     );
                     if (sonuc > 0)
@@ -284,6 +296,10 @@ namespace UrunSiparisYonetim
                     lblEklenmeTarihi.Text = urun.EklenmeTarihi.ToString();
                     cbUrunKategorisi.SelectedValue = urun.KategoriId;
                     cbUrunMarkasi.SelectedValue = urun.MarkaId;
+                    secilenResimKaynakYolu = null;
+                    mevcutResimYolu = urun.ResimYolu;
+                    gorselKaldirildi = false;
+                    GorselGoster(urun.ResimYolu);
                 }
             }
             catch (Exception)
@@ -403,6 +419,7 @@ namespace UrunSiparisYonetim
                 gridView1.PopulateColumns();
                 KolonGizle("Kategori");
                 KolonGizle("Marka");
+                KolonGizle("ResimYolu");
                 KolonBaslik("Id", "No");
                 KolonBaslik("UrunAdi", "Ürün Adı");
                 KolonBaslik("UrunFiyati", "Ürün Fiyatı");
@@ -445,6 +462,79 @@ namespace UrunSiparisYonetim
             {
                 btnAiOzet.Enabled = true;
             }
+        }
+
+        private void btnGorselSec_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog dialog = new OpenFileDialog())
+            {
+                dialog.Title = "Ürün görseli seç";
+                dialog.Filter = "Görsel dosyaları|*.jpg;*.jpeg;*.png;*.bmp";
+                if (dialog.ShowDialog() != DialogResult.OK)
+                    return;
+
+                secilenResimKaynakYolu = dialog.FileName;
+                gorselKaldirildi = false;
+                GorselGoster(secilenResimKaynakYolu);
+            }
+        }
+
+        private void btnGorselKaldir_Click(object sender, EventArgs e)
+        {
+            secilenResimKaynakYolu = null;
+            mevcutResimYolu = null;
+            gorselKaldirildi = true;
+            GorselGoster(null);
+        }
+
+        string ResmiKaydet()
+        {
+            if (string.IsNullOrWhiteSpace(secilenResimKaynakYolu) || !File.Exists(secilenResimKaynakYolu))
+                return null;
+
+            string klasor = Path.Combine(Application.StartupPath, "UrunResimleri");
+            Directory.CreateDirectory(klasor);
+            string dosyaAdi = Guid.NewGuid().ToString("N") + Path.GetExtension(secilenResimKaynakYolu);
+            string hedef = Path.Combine(klasor, dosyaAdi);
+            File.Copy(secilenResimKaynakYolu, hedef, true);
+            return Path.Combine("UrunResimleri", dosyaAdi);
+        }
+
+        string GuncelResimYolu()
+        {
+            if (gorselKaldirildi)
+                return null;
+            if (!string.IsNullOrWhiteSpace(secilenResimKaynakYolu))
+                return ResmiKaydet();
+            return mevcutResimYolu;
+        }
+
+        void GorselGoster(string yol)
+        {
+            if (pbUrunResim.Image != null)
+            {
+                pbUrunResim.Image.Dispose();
+                pbUrunResim.Image = null;
+            }
+
+            string tamYol = TamResimYolu(yol);
+            if (string.IsNullOrWhiteSpace(tamYol) || !File.Exists(tamYol))
+                return;
+
+            using (FileStream stream = new FileStream(tamYol, FileMode.Open, FileAccess.Read))
+            using (Image image = Image.FromStream(stream))
+            {
+                pbUrunResim.Image = new Bitmap(image);
+            }
+        }
+
+        string TamResimYolu(string yol)
+        {
+            if (string.IsNullOrWhiteSpace(yol))
+                return null;
+            if (Path.IsPathRooted(yol))
+                return yol;
+            return Path.Combine(Application.StartupPath, yol);
         }
     }
 }

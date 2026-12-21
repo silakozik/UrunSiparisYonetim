@@ -44,6 +44,10 @@
             this.btnAiAra = new System.Windows.Forms.Button();
             this.btnAiOzet = new System.Windows.Forms.Button();
             this.txtAiCevap = new System.Windows.Forms.TextBox();
+            this.labelResim = new System.Windows.Forms.Label();
+            this.pbUrunResim = new System.Windows.Forms.PictureBox();
+            this.btnGorselSec = new System.Windows.Forms.Button();
+            this.btnGorselKaldir = new System.Windows.Forms.Button();
             this.txtIskonto = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
@@ -71,6 +75,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridView1)).BeginInit();
             this.groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbUrunResim)).BeginInit();
             this.SuspendLayout();
             // 
             // menuStrip1
@@ -147,6 +152,10 @@
             this.groupBox1.Controls.Add(this.btnAiAra);
             this.groupBox1.Controls.Add(this.txtAiSoru);
             this.groupBox1.Controls.Add(this.labelAi);
+            this.groupBox1.Controls.Add(this.btnGorselKaldir);
+            this.groupBox1.Controls.Add(this.btnGorselSec);
+            this.groupBox1.Controls.Add(this.pbUrunResim);
+            this.groupBox1.Controls.Add(this.labelResim);
             this.groupBox1.Controls.Add(this.lblId);
             this.groupBox1.Controls.Add(this.lblEklenmeTarihi);
             this.groupBox1.Controls.Add(this.txtIskonto);
@@ -174,7 +183,7 @@
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Location = new System.Drawing.Point(849, 31);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(328, 620);
+            this.groupBox1.Size = new System.Drawing.Size(328, 760);
             this.groupBox1.TabIndex = 4;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Ürün Bilgileri";
@@ -327,7 +336,7 @@
             // 
             // btnSil
             // 
-            this.btnSil.Location = new System.Drawing.Point(209, 580);
+            this.btnSil.Location = new System.Drawing.Point(209, 720);
             this.btnSil.Name = "btnSil";
             this.btnSil.Size = new System.Drawing.Size(92, 23);
             this.btnSil.TabIndex = 8;
@@ -337,7 +346,7 @@
             // 
             // btnGuncelle
             // 
-            this.btnGuncelle.Location = new System.Drawing.Point(112, 580);
+            this.btnGuncelle.Location = new System.Drawing.Point(112, 720);
             this.btnGuncelle.Name = "btnGuncelle";
             this.btnGuncelle.Size = new System.Drawing.Size(92, 23);
             this.btnGuncelle.TabIndex = 7;
@@ -347,7 +356,7 @@
             // 
             // btnEkle
             // 
-            this.btnEkle.Location = new System.Drawing.Point(15, 580);
+            this.btnEkle.Location = new System.Drawing.Point(15, 720);
             this.btnEkle.Name = "btnEkle";
             this.btnEkle.Size = new System.Drawing.Size(92, 23);
             this.btnEkle.TabIndex = 6;
@@ -404,7 +413,7 @@
             // labelAi
             // 
             this.labelAi.AutoSize = true;
-            this.labelAi.Location = new System.Drawing.Point(19, 414);
+            this.labelAi.Location = new System.Drawing.Point(19, 546);
             this.labelAi.Name = "labelAi";
             this.labelAi.Size = new System.Drawing.Size(70, 16);
             this.labelAi.TabIndex = 25;
@@ -412,14 +421,14 @@
             // 
             // txtAiSoru
             // 
-            this.txtAiSoru.Location = new System.Drawing.Point(19, 436);
+            this.txtAiSoru.Location = new System.Drawing.Point(19, 568);
             this.txtAiSoru.Name = "txtAiSoru";
             this.txtAiSoru.Size = new System.Drawing.Size(290, 22);
             this.txtAiSoru.TabIndex = 26;
             // 
             // btnAiAra
             // 
-            this.btnAiAra.Location = new System.Drawing.Point(19, 466);
+            this.btnAiAra.Location = new System.Drawing.Point(19, 598);
             this.btnAiAra.Name = "btnAiAra";
             this.btnAiAra.Size = new System.Drawing.Size(140, 28);
             this.btnAiAra.TabIndex = 27;
@@ -429,7 +438,7 @@
             // 
             // btnAiOzet
             // 
-            this.btnAiOzet.Location = new System.Drawing.Point(169, 466);
+            this.btnAiOzet.Location = new System.Drawing.Point(169, 598);
             this.btnAiOzet.Name = "btnAiOzet";
             this.btnAiOzet.Size = new System.Drawing.Size(140, 28);
             this.btnAiOzet.TabIndex = 28;
@@ -439,13 +448,52 @@
             // 
             // txtAiCevap
             // 
-            this.txtAiCevap.Location = new System.Drawing.Point(19, 502);
+            this.txtAiCevap.Location = new System.Drawing.Point(19, 634);
             this.txtAiCevap.Multiline = true;
             this.txtAiCevap.Name = "txtAiCevap";
             this.txtAiCevap.ReadOnly = true;
             this.txtAiCevap.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.txtAiCevap.Size = new System.Drawing.Size(290, 68);
             this.txtAiCevap.TabIndex = 29;
+            // 
+            // labelResim
+            // 
+            this.labelResim.AutoSize = true;
+            this.labelResim.Location = new System.Drawing.Point(19, 414);
+            this.labelResim.Name = "labelResim";
+            this.labelResim.Size = new System.Drawing.Size(80, 16);
+            this.labelResim.TabIndex = 30;
+            this.labelResim.Text = "Ürün Görseli";
+            // 
+            // pbUrunResim
+            // 
+            this.pbUrunResim.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pbUrunResim.Location = new System.Drawing.Point(19, 436);
+            this.pbUrunResim.Name = "pbUrunResim";
+            this.pbUrunResim.Size = new System.Drawing.Size(120, 96);
+            this.pbUrunResim.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbUrunResim.TabIndex = 31;
+            this.pbUrunResim.TabStop = false;
+            // 
+            // btnGorselSec
+            // 
+            this.btnGorselSec.Location = new System.Drawing.Point(150, 436);
+            this.btnGorselSec.Name = "btnGorselSec";
+            this.btnGorselSec.Size = new System.Drawing.Size(159, 28);
+            this.btnGorselSec.TabIndex = 32;
+            this.btnGorselSec.Text = "Görsel Seç";
+            this.btnGorselSec.UseVisualStyleBackColor = true;
+            this.btnGorselSec.Click += new System.EventHandler(this.btnGorselSec_Click);
+            // 
+            // btnGorselKaldir
+            // 
+            this.btnGorselKaldir.Location = new System.Drawing.Point(150, 472);
+            this.btnGorselKaldir.Name = "btnGorselKaldir";
+            this.btnGorselKaldir.Size = new System.Drawing.Size(159, 28);
+            this.btnGorselKaldir.TabIndex = 33;
+            this.btnGorselKaldir.Text = "Görseli Kaldır";
+            this.btnGorselKaldir.UseVisualStyleBackColor = true;
+            this.btnGorselKaldir.Click += new System.EventHandler(this.btnGorselKaldir_Click);
             // 
             // UrunYonetimi
             // 
@@ -465,6 +513,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbUrunResim)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -511,5 +560,9 @@
         private System.Windows.Forms.Button btnAiAra;
         private System.Windows.Forms.Button btnAiOzet;
         private System.Windows.Forms.TextBox txtAiCevap;
+        private System.Windows.Forms.Label labelResim;
+        private System.Windows.Forms.PictureBox pbUrunResim;
+        private System.Windows.Forms.Button btnGorselSec;
+        private System.Windows.Forms.Button btnGorselKaldir;
     }
 }

@@ -8,12 +8,26 @@ namespace DAL
 {
     public class DatabaseContext : DbContext
     {
+        private static bool resimKolonuHazir;
+
         public DatabaseContext()
             : base("name=DatabaseContext")
         {
             // Migration'ları geçici olarak devre dışı bırak - veritabanı şema hatası nedeniyle
             // Admin kullanıcısı Giris.cs dosyasında kontrol edilip eklenecek
             Database.SetInitializer<DatabaseContext>(null);
+            ResimKolonunuHazirla();
+        }
+
+        private void ResimKolonunuHazirla()
+        {
+            if (resimKolonuHazir)
+                return;
+
+            Database.ExecuteSqlCommand(@"
+IF COL_LENGTH('dbo.Urun', 'ResimYolu') IS NULL
+    ALTER TABLE dbo.Urun ADD ResimYolu NVARCHAR(500) NULL");
+            resimKolonuHazir = true;
         }
 
         public virtual DbSet<Kategori> Kategoriler { get; set; } 
