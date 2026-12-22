@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BL", "BL\BL.csproj", "{AB30
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrunSiparisYonetim.WebFormUI", "UrunSiparisYonetim.WebFormUI\UrunSiparisYonetim.WebFormUI.csproj", "{AD7504B4-8802-4A66-B02E-A500C218D8A2}"
 EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Setup1", "Setup1\Setup1.vdproj", "{F5D91FD6-F519-3AC5-2EF1-6ADD62B256F6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,8 @@ Global
 		{AD7504B4-8802-4A66-B02E-A500C218D8A2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AD7504B4-8802-4A66-B02E-A500C218D8A2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AD7504B4-8802-4A66-B02E-A500C218D8A2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5D91FD6-F519-3AC5-2EF1-6ADD62B256F6}.Debug|Any CPU.ActiveCfg = Debug
+		{F5D91FD6-F519-3AC5-2EF1-6ADD62B256F6}.Release|Any CPU.ActiveCfg = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
